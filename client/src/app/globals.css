@@ -7,7 +7,30 @@
 
 @layer utilities {
   .glass-effect {
-    @apply bg-opacity-70 backdrop-blur-lg border-b border-white/10;
+    @apply backdrop-blur-lg border-b border-white/10;
+    background-color: rgba(17, 24, 39, 0.7);
+    /* gray-900 with 0.7 opacity */
+  }
+
+  /* Aggressively hide Next.js Dev Indicator & Toasts */
+  [data-nextjs-toast],
+  [data-nextjs-dialog],
+  .nextjs-toast-errors-parent,
+  div[data-nextjs-toast-errors-parent],
+  nextjs-portal,
+  #__next-build-watcher,
+  [class*="nextjs-toast"],
+  [class*="dev-indicator"] {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    z-index: -9999 !important;
+  }
+
+  body>div[dir="ltr"] {
+    /* Often catches the overlay container */
+    /* Be careful not to hide app content if it uses dir=ltr on root div */
   }
 }
 

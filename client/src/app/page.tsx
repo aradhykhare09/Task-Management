@@ -14,8 +14,20 @@ interface Task {
   status: 'TODO' | 'IN_PROGRESS' | 'COMPLETED';
 }
 
+import { useRouter } from 'next/navigation';
+// ... existing imports
+
 export default function Dashboard() {
   const { user, loading, logout } = useAuth();
+  const router = useRouter();
+
+  // ... existing state
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push('/login');
+    }
+  }, [user, loading, router]);
+
   const [tasks, setTasks] = useState<Task[]>([]);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
@@ -53,6 +65,7 @@ export default function Dashboard() {
         await api.patch(`/tasks/${editingTask.id}`, {
           title: newTaskTitle,
           description: newTaskDesc,
+          status: editingTask.status, // Include updated status
         });
       } else {
         await api.post('/tasks', {
@@ -236,6 +249,22 @@ export default function Dashboard() {
                 value={newTaskDesc}
                 onChange={(e) => setNewTaskDesc(e.target.value)}
               />
+
+              {editingTask && (
+                <div className="space-y-1.5">
+                  <label className="text-sm font-medium text-gray-300">Status</label>
+                  <select
+                    className="flex w-full rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    value={editingTask.status}
+                    onChange={(e) => setEditingTask({ ...editingTask, status: e.target.value as any })}
+                  >
+                    <option value="TODO">To Do</option>
+                    <option value="IN_PROGRESS">In Progress</option>
+                    <option value="COMPLETED">Completed</option>
+                  </select>
+                </div>
+              )}
+
               <div className="flex justify-end gap-3 mt-6">
                 <Button type="button" variant="ghost" onClick={closeModal}>Cancel</Button>
                 <Button type="submit">{editingTask ? 'Save Changes' : 'Create Task'}</Button>

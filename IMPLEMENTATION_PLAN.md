@@ -23,27 +23,27 @@ A complete Task Management System with Authentication and CRUD capabilities.
 - [x] Login Endpoint (Access + Refresh Tokens)
 - [x] Logout & Token Refresh Logic
 
-### Phase 4: Task API (CRUD) [PENDING]
-- [ ] Task Model Design
-- [ ] Create Task
-- [ ] Get All Tasks (Pagination, Filtering, Search)
-- [ ] Update/Delete Task
+### Phase 4: Task API (CRUD) [DONE]
+- [x] Task Model Design
+- [x] Create Task
+- [x] Get All Tasks (Pagination, Filtering, Search)
+- [x] Update/Delete Task
 
-### Phase 5: Frontend Setup [PENDING]
-- [ ] Initialize Next.js App
-- [ ] Setup TailwindCSS & Design System
+### Phase 5: Frontend Setup [DONE]
+- [x] Initialize Next.js App
+- [x] Setup TailwindCSS & Design System
 
-### Phase 6: Auth UI [PENDING]
-- [ ] Login Page
-- [ ] Registration Page
-- [ ] Auth State Management
+### Phase 6: Auth UI [DONE]
+- [x] Login Page
+- [x] Registration Page
+- [x] Auth State Management
 
-### Phase 7: Task Dashboard [PENDING]
-- [ ] Task List View
-- [ ] Add/Edit Task Modals
-- [ ] Search & Filter Implementation
+### Phase 7: Task Dashboard [DONE]
+- [x] Task List View
+- [x] Add/Edit Task Modals
+- [x] Search & Filter Implementation
 
-### Phase 8: Final Review [PENDING]
-- [ ] UI Polish
-- [ ] Code Cleanup
-- [ ] Final Testing
+### Phase 8: Final Review [DONE]
+- [x] UI Polish
+- [x] Code Cleanup
+- [x] Final Testing

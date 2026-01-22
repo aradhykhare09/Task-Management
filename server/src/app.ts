@@ -16,9 +16,10 @@ app.get('/', (req, res) => {
 });
 
 import authRoutes from './routes/authRoutes';
+import taskRoutes from './routes/taskRoutes';
 
 app.use('/api/auth', authRoutes);
-// app.use('/api/tasks', taskRoutes);
+app.use('/api/tasks', taskRoutes);
 
 
 export default app;
